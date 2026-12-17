@@ -5,18 +5,22 @@ import type {Entry} from '../lib/contracts';
 const labels = { debit: 'Debit card', credit: 'Credit card', unknown: 'Bank card' };
 type Card = { type: keyof typeof labels; last4: string; date: string };
 
-export function MoneyCards({entries,holder,compact=false,currency='QAR',selectedCard,onOpen,onAll}:{
- entries:Entry[];holder?:string;compact?:boolean;currency?:string;selectedCard?:string;onOpen:(last4:string)=>void;onAll:()=>void;
+export function MoneyCards({profiles=[],entries,holder,compact=false,currency='QAR',selectedCard,onOpen,onAll}:{
+ profiles?:import('../pages/life').Item[];entries:Entry[];holder?:string;compact?:boolean;currency?:string;selectedCard?:string;onOpen:(last4:string)=>void;onAll:()=>void;
 }){
  const cards = new Map<string,Card>();
  for(const entry of entries){
   const {card_last4:last4,payment_channel:channel,date,bank_status:status}=entry.data;
   if((entry.kind!=='transaction'&&entry.kind!=='receipt')||status==='excluded'||entry.data.status==='duplicate'||entry.data.status==='ignored'||!/^[0-9]{4}$/.test(last4||''))continue;
-  const existing = cards.get(last4);
+  const existing = cards.get(channel+last4);
   const type = channel==='debit_card'?'debit':channel==='credit_card'?'credit':existing?.type??'unknown';
-  cards.set(last4,{type,last4,date:[existing?.date||'',date||''].sort().at(-1)!});
+  cards.set(channel+last4,{type,last4,date:[existing?.date||'',date||''].sort().at(-1)!});
  }
- const list = [...cards.values()].sort((a,b)=>b.date.localeCompare(a.date));
+ const unique=new Map([...cards.values()].map(c=>[c.type+c.last4,c]));
+ for(const p of profiles)unique.set(p.channel+p.last4,{type:p.channel,last4:p.last4,date:p.date});
+ for(const c of unique.values())if(c.type!=='unknown')unique.delete('unknown'+c.last4);
+ const status=(c:Card)=>profiles.find(p=>p.channel===c.type&&p.last4===c.last4)?.status;
+ const list = [...unique.values()].filter(c=>!compact||!status(c)||status(c)==='Active').sort((a,b)=>b.date.localeCompare(a.date));
  for(const type of ['debit','credit'] as const){
   if(!list.some(card=>card.type===type))list.push({type,last4:'',date:''});
  }
@@ -60,10 +64,10 @@ export function MoneyCards({entries,holder,compact=false,currency='QAR',selected
   <header><h2>Cards</h2></header>
   <div className="wallet-gallery-grid">{list.map(card=>{
    const limit=card.type==='credit'?latestLimit(card.last4):undefined;
-   return <article key={card.last4||card.type}>
+   return <article key={card.type+card.last4}>
     {face(card)}
     <div className="wallet-gallery-details">
-     <strong>{labels[card.type]}</strong>
+     <strong>{labels[card.type]}{status(card)&&' · '+status(card)}</strong>
      {card.type==='credit'&&<><small>Available credit</small><b>{limit?new Intl.NumberFormat('en',{style:'currency',currency}).format(limit.data.reported_balance_minor/100):'Unavailable'}</b><small>{limit?'Reported '+(limit.data.date||limit.data.received_at?.slice(0,10)||'by bank'):'No matching bank alert'}</small><small>Outstanding balance and statement status unavailable</small></>}
      {card.last4&&<button type="button" className="button secondary" aria-pressed={card.last4===selectedCard} onClick={()=>onOpen(card.last4)}>Filter activity <ArrowUpRight size={14}/></button>}
     </div>

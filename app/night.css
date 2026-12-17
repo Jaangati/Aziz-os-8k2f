@@ -1,0 +1,81 @@
+/* Atlas night surfaces. Keep native controls and portal editors in the same palette. */
+:root:root:root{color-scheme:dark;--gold:#f1d5a5;--aqua:#94e1d4;--glass:linear-gradient(125deg,#182b2ede,#0c1418f5 86%);--edge:#ffffff20;--ink:#f4f5ef;--muted:#afc2c2;--line:#304547;--paper:#101c1e;--soft:#173b3c;--atlas-input:#0c1417;--atlas-selected-ink:#b4f4e9;--atlas-text-danger:#ffaaa8;--atlas-pale-danger:#391f24;--atlas-pale-warning:#382b1d;--atlas-text-warning:var(--gold)}
+html body,body .shell.shell,body .atlas-login.atlas-login{background:radial-gradient(ellipse at 58% 29%,#244748 0,#102124 33%,#060b0e 63%,#030506 95%) fixed;color:var(--ink)}
+body .shell.shell :is(.main,.content,.atlas-screen){background:transparent}
+body .shell.shell .sidebar,body .shell.shell .atlas-mobile-nav,body .shell.shell .topbar{background:#05090ad9;backdrop-filter:blur(24px);border-color:var(--edge)}
+body .shell.shell .sidebar .atlas-brand,body .shell.shell .sidebar .atlas-brand span,body .shell.shell .sidebar .atlas-brand svg{color:var(--gold)}
+body .shell.shell .sidebar .atlas-brand svg{background:#101517;border:1px solid #e8c38854}
+body .shell.shell .sidebar .nav-item,body .shell.shell .atlas-mobile-nav button,body .shell.shell .breadcrumb,body .shell.shell .owner{color:#ccd9da}
+body .shell.shell .sidebar .nav-item:is(.active,:hover),body .shell.shell .atlas-mobile-nav button[aria-current=page]{background:linear-gradient(108deg,#1a3839,#101b1e);box-shadow:inset 0 0 0 1px #71e3d535;color:var(--aqua)}
+body .shell.shell .navigation-group-heading{color:#91a5a6;letter-spacing:.13em}
+body .shell.shell .content :is(.panel,.metric,.finance-panel,.guardian-panel,.record-card,.connection-card,.connection-profile,.network-map,.dropzone,.money-snapshot,.briefing-cards article,.assistant-modes button,.life section,.life-totals article),body .atlas-login.atlas-login .panel{
+ background:var(--glass);border:1px solid var(--edge);color:var(--ink);box-shadow:inset 0 1px #ffffff08,0 10px 28px #02050829;border-radius:var(--atlas-panel)}
+body .shell.shell .content :is(.snapshot-balance,.life-totals article:first-child,.guardian-safe,.briefing-cash){
+ background:radial-gradient(ellipse at 85% 110%,#43756c66,transparent 68%),linear-gradient(120deg,#15272a,#081113);border-color:#8bc9b747;color:var(--ink)}
+body .shell.shell .content :is(.snapshot-facts,.snapshot-facts article,.activity-row,.activity-row-button,.life .life-empty,.task-row,.engine,.finance-movement,.guardian-row,.interaction,.finance-auto,.chart,.card-footer,.finance-empty,.finance-panel-title,.wallet-gallery-grid article,.notice,.empty,.intro,.overview-title,.guardian-metrics article,.activity-day,.assistant-compose,.finance-sync-status,.finance-steps,.activity-controls,.activity-detail-hero,.finance-warning){background:#08121566;color:var(--ink);border-color:var(--edge)}
+body :is(.shell.shell,.modal,.atlas-login,.finance-dialog,.connection-editor) :is(h1,h2,h3,h4,strong,b,.breadcrumb strong,.activity-row-amount,.activity-copy,.activity-copy strong,.wallet-gallery-details strong,.nav-item.active,.activity-amount,.capture,.task-title,.goal-ring,.center-name){color:var(--ink)!important}
+body :is(.shell.shell,.modal,.atlas-login,.finance-dialog,.connection-editor) :is(p,small,time,label,.quiet,.footer-note,.status-text,.metric-label,.finance-kicker,.activity-time,.chart-axis-labels,.cumulative-dates,.link-summary,.contact-org,.breadcrumb-section,.money-snapshot span,.briefing-cards article>span,.finance-footnote,.card-footer,.task-meta,.engine span,.nav-item svg){color:var(--atlas-muted)!important}
+body .shell.shell .content :is(.page-head,.briefing-heading,.guardian-head,.connections-head,.finance-heading) h1{font-weight:540;letter-spacing:-.04em}
+body .shell.shell .content :is(.text-button,.finance-link,.briefing-cards button,.life-empty button,.activity-arrow,.assistant-modes svg,.guardian-row svg,.spending-breakdown summary,.activity-import summary),body .atlas-login .text-button{color:var(--aqua)!important}
+body .shell.shell :is(.record-icon,.activity-icon,.finance-movement-icon,.contact-avatar,.avatar,.icon-button,.tag,.badge,.status,.chip,.pill,.priority,.contact-tags span,.owner button){background:#152c2f!important;border-color:#314849!important;color:var(--aqua)!important}
+body :is(.shell,.modal,.atlas-login,.connection-editor,.finance-dialog) :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea,.search,.activity-search,.connection-search,.capture,.finance-period){
+ background:#081215!important;color:var(--ink)!important;border-color:#3a5253!important;accent-color:var(--aqua)}
+body input::placeholder,body textarea::placeholder{color:#9fb3b4!important}
+body :is(.modal,.connection-editor,.finance-dialog,.notification-panel,.life dialog,.banner,.popover,.activity-detail-source){background:#101d20!important;color:var(--ink)!important;border:1px solid #385253!important}
+body :is(.modal-backdrop,.finance-backdrop,.connection-editor-backdrop){background:#010607bc!important;backdrop-filter:blur(9px)}
+body :is(.shell,.modal,.atlas-login,.connection-editor,.finance-dialog) :is(.button,.life button,.finance-tabs button,.connections-tabs button,.guardian-tabs button,.tabs button,.section-tools button,.card-actions button,.wallet-controls button,.compose-footer button,.notification-item,.modal-head button){
+ background:#112125!important;color:var(--ink)!important;border:1px solid #ffffff24!important;transition:background .18s,border-color .18s,box-shadow .18s}
+body :is(.shell,.modal,.atlas-login,.connection-editor,.finance-dialog) :is(.button:not(.secondary,.danger),.life button.primary,.compose-footer .button){background:var(--gold)!important;color:#161510!important;border-color:transparent!important;font-weight:600}
+body .shell.shell .content :is(.life button[aria-pressed=true],.life button[aria-current],.finance-tabs button.active,.connections-tabs button.active,.guardian-tabs button.active,.tabs button.active,.section-tools button.active){background:#204647!important;color:#c7fff6!important;border-color:#83cac37a!important}
+body .shell.shell .content :is(.life .life-row,.activity-row-button,.finance-movement,.life .life-empty button){background:transparent!important;border-color:transparent!important}
+body .shell.shell .content :is(.life button,.activity-row-button,.finance-movement,.button.secondary,.record-card,.connection-card,.assistant-modes button):hover{background:#20393b!important;border-color:#82bdbb66!important}
+body .shell.shell .life progress{accent-color:var(--aqua)}
+body .shell.shell .content .life .life-totals article:first-child small{color:#f6f5f8!important}
+body .shell.shell .content .life .week-days button span{color:var(--gold)}
+body .shell.shell .content .briefing-layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(255px,1fr);grid-template-areas:"orb next" "orb cash" "orb attention";gap:12px;margin-bottom:12px}
+body .shell.shell .content .briefing-cards article{padding:16px;justify-content:center}
+body .shell.shell .content .briefing-cards article strong{color:var(--gold)!important;font-weight:540}
+body .shell.shell .content .briefing-cards .briefing-spent{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:8px;margin-top:4px}
+.orbit-map{grid-area:orb;position:relative;min-height:390px;isolation:isolate;border:1px solid #ffffff17;border-radius:18px;background:radial-gradient(ellipse at 65% 49%,#28535494,transparent 64%),radial-gradient(circle at 16% 50%,#1f2639,transparent 29%),linear-gradient(105deg,#030708,#0d191cba);overflow:hidden;container-type:inline-size}
+.orbit-map header{position:absolute;inset:16px 19px auto;display:flex;justify-content:space-between;align-items:center;color:#cfdddb;font-size:13px}
+.orbit-map button{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:transparent;color:var(--ink);font:inherit;border:0;padding:0}
+.orbit-map header button{width:34px;height:34px;border:1px solid var(--edge);border-radius:10px}
+.orbit-field{position:absolute;inset:13% 0 16%}
+.orbit-field>svg{position:absolute;width:100%;height:100%;fill:none;stroke:#92c5c366}
+.orbit-field>svg path{vector-effect:non-scaling-stroke}
+.orbit-field>svg .lit{stroke:#cbdfccbd}
+.orbit-field>svg .pulse{stroke:var(--gold);stroke-width:2;stroke-dasharray:5 95;animation:stream 3.4s linear infinite;filter:drop-shadow(0 0 3px #edca98)}
+@keyframes stream{to{stroke-dashoffset:-100}}
+.orbit-core{position:absolute;left:16%;top:50%;width:31%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#77649952,transparent 64%);border:1px solid #b4ece31a}
+.orbit-core .atlas-particles{position:absolute;inset:0;width:100%;height:100%;filter:hue-rotate(215deg) brightness(1.7);opacity:.94}
+.orbit-core .atlas-brand{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 36% 28%,#cdb5fc,#7962ac 40%,#372946 75%);border-radius:50%;width:36%;aspect-ratio:1;box-shadow:0 0 24px #b898ff55,inset 0 1px 3px #fff8;animation:breathe 4s ease-in-out infinite alternate}
+@keyframes breathe{to{box-shadow:0 0 42px #b898ff8c,inset 0 2px 5px #fff9}}
+.orbit-core .atlas-brand>span,.orbit-core .atlas-brand small{display:none}
+.orbit-core .atlas-brand>svg{color:#fffbef;width:72%;height:auto;background:none}
+.orbit-modes,.orbit-links{position:absolute;display:flex;flex-direction:column;justify-content:space-around;top:5%;bottom:5%;left:36%;width:25%}
+.orbit-modes button{background:linear-gradient(120deg,#183032,#0c171a);box-shadow:0 4px 15px #0003;border:1px solid #62828070;height:clamp(40px,6.5cqw,56px);border-radius:10px;font-size:clamp(12px,1.9cqw,15px)}
+.orbit-modes button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px #ebcf9933,inset 0 0 15px #efd19a22}
+.orbit-links{left:75%;width:23%;top:2%;bottom:2%}
+.orbit-links button{justify-content:flex-start;text-align:left;gap:6px;font-size:clamp(12px,1.8cqw,15px);min-height:44px;animation:appear .28s ease-out both}
+.orbit-links button:before{content:"";display:block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px #ffdda1}
+.orbit-links svg{opacity:.65;flex:none}
+.orbit-map button:hover{color:var(--gold);text-shadow:0 0 14px #ffe3a25c}
+.orbit-map .ask-orbit{position:absolute;bottom:14px;left:18px;border-radius:12px;background:#18272bcc;border:1px solid #ffffff38;padding:0 14px;min-height:42px;font-size:13px}
+.orbit-map.still *{animation:none!important}
+@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.shell .atlas-screen{animation:appear .22s ease-out}
+@media(max-width:970px){body .shell.shell .content .briefing-layout{grid-template-columns:1fr 1fr;grid-template-areas:"orb orb" "next cash" "attention attention"}}
+@container(max-width:520px){
+ .orbit-field{inset:0 0 60px}.orbit-core{width:146px;top:25%;left:50%}.orbit-field>svg{display:none}
+ .orbit-modes,.orbit-links{display:grid;inset:48% 12px auto;width:auto;grid-template-columns:repeat(3,1fr);gap:5px}
+ .orbit-links{inset:66% 12px auto;grid-template-columns:repeat(2,1fr)}
+ .orbit-modes button{height:44px;font-size:12px;gap:4px}.orbit-links button{justify-content:center;font-size:13px}
+ .orbit-links svg{display:none}.orbit-map .ask-orbit{right:18px}
+}
+@media(max-width:650px){body .shell.shell .content .briefing-cards article{padding:12px}.orbit-map{min-height:365px}}
+@media(prefers-reduced-motion:reduce){.orbit-map *{animation:none!important}}
+
+.orbit-map header{z-index:2;pointer-events:none}.orbit-map header button{pointer-events:auto}
+body .shell main :is(h1,.map-empty h3,.guardian-safe strong,.guardian-safe button,.connections-tabs button:not(.active):not([aria-pressed=true]),.map-label,.wallet-controls span,.compose-footer span,.row-meta span,.assistant-workspace header span){color:#e3eeeb!important}
+body .shell main .atlas-inline-status{background:#203738!important;border-color:#456866!important}
+body .shell main .atlas-inline-status,body .shell main .atlas-inline-status span,body .shell main .atlas-inline-status strong{color:#bcece0!important}

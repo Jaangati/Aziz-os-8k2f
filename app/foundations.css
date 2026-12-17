@@ -1,0 +1,59 @@
+/* DESIGN.md is the source for these values. Keep widths independent from radii. */
+:root:root {
+ --atlas-ink:#f4f5ef; --atlas-paper:#101c1e; --atlas-canvas:#05090b;
+ --atlas-border:#304547; --atlas-muted:#afc2c2; --atlas-tint:#173b3c; --atlas-violet:#94e1d4;
+ --atlas-panel:18px; --atlas-control-radius:12px; --atlas-icon-radius:10px;
+ --atlas-control:40px; --atlas-gap:12px; --atlas-pad:16px;
+ --atlas-radius:var(--atlas-panel); --atlas-graphite:var(--atlas-ink); --atlas-primary:var(--atlas-ink);
+ --atlas-secondary:var(--atlas-muted); --atlas-hairline:var(--atlas-border); --atlas-selected:var(--atlas-tint);
+ --atlas-surface:var(--atlas-paper); --atlas-wash:var(--atlas-canvas); --atlas-focus:var(--atlas-violet);
+ --atlas-motion-quick:160ms; --atlas-motion-panel:220ms;
+}
+body .shell,body .atlas-login{font:14px/1.5 "Host Grotesk",system-ui,sans-serif;color:var(--atlas-ink);background:var(--atlas-canvas)}
+body .shell .main,body .shell .content{background:var(--atlas-canvas)}
+body .shell .topbar,body .shell .sidebar{background:var(--atlas-paper);border-color:var(--atlas-border)}
+body .shell .topbar{height:52px}
+body .shell .grouped-navigation .nav-item{border-radius:var(--atlas-control-radius);font-size:14px;min-height:36px;gap:10px}
+body .shell .nav-item.active{background:var(--atlas-tint);color:#432f60}
+body .shell .nav-item svg,body .shell .button svg{width:18px;height:18px;stroke-width:1.75}
+body .shell .content :is(.page-head,.briefing-heading,.guardian-head,.connections-head,.finance-heading) h1,
+body .atlas-login h1{font:650 clamp(26px,2.5vw,34px)/1.15 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.04em}
+body .shell .content :is(.panel-header,.finance-panel,.guardian-panel,.life) h2{font-size:16px;font-weight:600;letter-spacing:-.02em}
+body .shell .content :is(.panel,.record-card,.connection-card,.finance-panel,.guardian-panel,.briefing-cards article),body .atlas-login .panel{
+ border-radius:var(--atlas-panel);border-color:var(--atlas-border);box-shadow:none}
+body .shell .content :is(.button,.icon-button,.field input,.field select,.field textarea,.finance-tabs button,.guardian-tabs button,.connections-tabs button),body .atlas-login :is(.button,.field input),body :is(.modal,.finance-dialog,.connection-editor) :is(.button,.field input,.field select){
+ min-height:var(--atlas-control);border-radius:var(--atlas-control-radius);font-size:14px}
+body .shell .settings-grid .field input,body .atlas-login .field input{background:var(--atlas-paper);color:var(--atlas-ink);border:1px solid #98949f;width:100%;padding:10px}
+body .shell .content :is(.briefing-layout,.life,.money-snapshot,.activity-amount,.metric){font-variant-numeric:tabular-nums}
+body .shell .content .briefing-layout .briefing-iris{border-radius:var(--atlas-panel)}
+body .shell .content .briefing-layout .briefing-cards article{padding:var(--atlas-pad)}
+body .shell .content .briefing-layout .briefing-attention{background:var(--atlas-tint);color:var(--atlas-ink)}
+body .shell .content .briefing-cash strong{letter-spacing:-.04em}
+body .shell .content .briefing-cards :is(button,small){font-size:13px}
+body .shell .content .activity-row-button{min-height:58px}
+body .shell .content .settings-grid .panel .quiet,.link-summary p{color:var(--atlas-muted);font-size:13px}
+.link-summary{color:var(--atlas-ink);overflow-wrap:anywhere}
+.link-summary p{margin:6px 0}
+.link-summary summary{cursor:pointer}
+body :is(.shell,.atlas-login,.modal,.finance-dialog) :is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid var(--atlas-violet);outline-offset:3px}
+@media(hover:hover){
+ body .shell .nav-item:not(.active):hover,body .shell .content .activity-row-button:hover{background:var(--atlas-canvas)}
+ body .shell .content :is(.record-card,.connection-card){transition:transform var(--atlas-motion-quick),border-color var(--atlas-motion-quick)}
+ body .shell .content :is(.record-card,.connection-card):hover{transform:translateY(-2px);border-color:#bba8cf}
+}
+@media(max-width:650px){
+ :root:root{--atlas-control:44px}
+ body .shell .grouped-navigation .nav-item{min-height:44px}
+ body .shell .content .briefing-layout .briefing-cards article{padding:12px}
+ body .shell .content .field :is(input,textarea,select),body .atlas-login .field input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ body .shell *,body .atlas-login *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ body .shell .content :is(.record-card,.connection-card):hover{transform:none}
+}
+@media(max-width:650px){
+ body .shell .content .briefing-layout .briefing-iris{min-height:206px}
+ body .shell .content .briefing-layout .briefing-iris>button{min-height:44px;left:50%;transform:translateX(-50%);bottom:8px;white-space:nowrap}
+ body .shell .content .briefing-iris .atlas-orb-brand{top:40%}
+ body .shell .topbar button.icon-button,body .shell .topbar button.mobile-menu{width:44px;height:44px}
+}
