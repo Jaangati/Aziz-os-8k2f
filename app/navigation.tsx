@@ -1,7 +1,8 @@
 import {LayoutDashboard,CheckCircle2,Target,Wallet,Users,Brain,BookOpen,FolderLock,Sparkles,Settings,ChevronDown,Compass,HeartHandshake,Library,Shield,Orbit} from 'lucide-react';
 export const navigationGroups=[
- {id:'daily',label:'Daily',icon:Compass,modules:[{id:'transaction',label:'Money',icon:Wallet},{id:'task',label:'Tasks',icon:CheckCircle2},{id:'assistant',label:'Assistant',icon:Sparkles}]},
- {id:'workspace',label:'Workspace',icon:Library,modules:[{id:'goal',label:'Goals',icon:Target},{id:'guardian',label:'Guardian',icon:Shield},{id:'person',label:'Connections',icon:Users},{id:'note',label:'Journal',icon:BookOpen},{id:'memory',label:'Atlas Memory',icon:Brain},{id:'document',label:'Documents',icon:FolderLock}]},
+ {id:'daily',label:'Plan',icon:Compass,modules:[{id:'task',label:'Tasks',icon:CheckCircle2},{id:'goal',label:'Goals',icon:Target},{id:'assistant',label:'Assistant',icon:Sparkles}]},
+ {id:'finance',label:'Finance',icon:Wallet,modules:[{id:'transaction',label:'Money',icon:Wallet},{id:'guardian',label:'Guardian',icon:Shield}]},
+ {id:'workspace',label:'Personal',icon:Library,modules:[{id:'person',label:'Connections',icon:Users},{id:'note',label:'Journal',icon:BookOpen},{id:'memory',label:'Atlas Memory',icon:Brain},{id:'document',label:'Documents',icon:FolderLock}]},
  {id:'account',label:'Account',icon:Settings,modules:[{id:'settings',label:'Settings & Security',icon:Settings}]}
 ];
 export const sectionFor=(page:string)=>navigationGroups.find(g=>g.modules.some(m=>m.id===(page==='receipt'?'transaction':page)));

@@ -1,0 +1,10 @@
+:root{--atlas-paper:#fff;--atlas-ink:#19181d;--atlas-border:#e5e3e8;--atlas-tint:#efe9f8;--atlas-panel:20px;--atlas-control:12px}
+body .shell .panel,body .atlas-login .panel{border-radius:var(--atlas-panel);border-color:var(--atlas-border)}
+body .shell .nav-item,body .shell .button,body .atlas-login .button{border-radius:var(--atlas-control)}
+body .shell .nav-item.active{background:var(--atlas-tint);color:#432f60}
+body .shell .settings-grid .field input,body .atlas-login .field input{background:var(--atlas-paper);color:var(--atlas-ink);border:1px solid #98949f;border-radius:var(--atlas-control);min-height:44px;width:100%;padding:10px}
+.link-summary{color:var(--atlas-ink);overflow-wrap:anywhere}
+.link-summary p{margin:6px 0;color:#57535e}
+.link-summary summary{cursor:pointer}
+body .shell :is(button,input,summary):focus-visible,body .atlas-login :focus-visible{outline:3px solid #9466be;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body .shell *,body .atlas-login *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
