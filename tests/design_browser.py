@@ -29,6 +29,11 @@ with sync_playwright() as w:
    page.wait_for_timeout(150)
    assert not errors,errors
    assert page.evaluate('document.documentElement.scrollWidth')<=width,(width,route)
+   if route=='today':
+    page.locator('.orbit-map header button').click(timeout=2500)
+    assert page.locator('.orbit-map.still').count()==1
+    page.locator('.orbit-modes button').last.click(timeout=2500)
+    assert 'Connections' in page.locator('.orbit-links').inner_text()
    if route=='wealth':
     assert page.locator('.life-totals article:first-child small').evaluate('e=>getComputedStyle(e).color')=='rgb(246, 245, 248)'
    if route=='planner':

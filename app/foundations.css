@@ -1,7 +1,7 @@
 /* DESIGN.md is the source for these values. Keep widths independent from radii. */
 :root:root {
- --atlas-ink:#19181d; --atlas-paper:#ffffff; --atlas-canvas:#f6f5f8;
- --atlas-border:#e5e3e8; --atlas-muted:#57535e; --atlas-tint:#efe9f8; --atlas-violet:#624287;
+ --atlas-ink:#f4f5ef; --atlas-paper:#101c1e; --atlas-canvas:#05090b;
+ --atlas-border:#304547; --atlas-muted:#afc2c2; --atlas-tint:#173b3c; --atlas-violet:#94e1d4;
  --atlas-panel:18px; --atlas-control-radius:12px; --atlas-icon-radius:10px;
  --atlas-control:40px; --atlas-gap:12px; --atlas-pad:16px;
  --atlas-radius:var(--atlas-panel); --atlas-graphite:var(--atlas-ink); --atlas-primary:var(--atlas-ink);

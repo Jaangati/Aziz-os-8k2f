@@ -7,7 +7,7 @@ import './foundations.css';
 
 import {useDialogFocus} from '../hooks/use-dialog-focus';
 import Brand from './brand';
-import AtlasParticles from './atlas-particles';
+import Orbit from './orbit';
 import Navigation,{sectionFor} from './navigation';
 import {useEffect,useRef,useState,useCallback,type ReactNode,type FormEvent} from 'react';
 import {ArrowUpRight,ArrowRight,ArrowUp,Plus,LayoutDashboard,Check,CheckCircle2,Brain,Wallet,FolderLock,Users,BookOpen,Target,Sparkles,Settings,Search,Bell,Menu,X,RefreshCw,Clock,ShieldCheck,Trash2,Pencil,Download,UploadCloud,ChevronRight,Activity,Pause,Play,LogOut,FileText,AlertCircle,Compass} from 'lucide-react';
@@ -97,11 +97,7 @@ export default function Dashboard(){
  {page==='today'&&<>
  <div className="briefing-heading"><div><time>{new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'numeric',month:'long'}).format(new Date())}</time><h1>Hi, {settings?.name?.split(' ')[0]||'Aziz'}.</h1></div><button className="button" onClick={()=>setModal({kind:'task'})}><Plus size={16}/> Add task</button></div>
  <div className="briefing-layout">
-  <section className="atlas-command-hero briefing-iris">
-   <AtlasParticles/>
-   <div className="atlas-orb-brand"><Brand/></div>
-   <button onClick={()=>navigate('assistant')}><Sparkles size={16}/> Open Assistant <ArrowUpRight size={15}/></button>
-  </section>
+  <Orbit navigate={navigate}/>
   <section className="briefing-cards" aria-label="Today at a glance">
    <article className="briefing-next"><span><Clock size={17}/> Next up</span><h2>{nextTask?.data.title||'No open tasks'}</h2><small>{nextTask?.data.due?dateLabel(nextTask.data.due,zone):nextTask?'No due date':''}</small>{nextTask&&<button onClick={()=>setModal({kind:'task',entry:nextTask})}>Open task <ArrowUpRight size={14}/></button>}</article>
    <article className="briefing-cash"><span><Wallet size={17}/> Latest reported balance</span><strong>{latestCash?money(latestCash.data.reported_balance_minor,currency):'Unavailable'}</strong><small>{latestCash?.data.date?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(latestCash.data.date.slice(0,10)+'T00:00:00Z')):'No bank balance reported'}</small><button onClick={()=>navigate('transaction')}>Open Money <ArrowUpRight size={14}/></button></article>
