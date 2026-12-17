@@ -1,8 +1,9 @@
 import {LayoutDashboard,CheckCircle2,Target,Wallet,Users,Brain,BookOpen,FolderLock,Sparkles,Settings,ChevronDown,Compass,HeartHandshake,Library,Shield,Orbit} from 'lucide-react';
+const pages=import.meta.env.VITE_ATLAS_PAGES==='true';
 export const navigationGroups=[
- {id:'daily',label:'Plan',icon:Compass,modules:[{id:'task',label:'Tasks',icon:CheckCircle2},{id:'goal',label:'Goals',icon:Target},{id:'assistant',label:'Assistant',icon:Sparkles}]},
- {id:'finance',label:'Finance',icon:Wallet,modules:[{id:'transaction',label:'Money',icon:Wallet},{id:'guardian',label:'Guardian',icon:Shield}]},
- {id:'workspace',label:'Personal',icon:Library,modules:[{id:'person',label:'Connections',icon:Users},{id:'note',label:'Journal',icon:BookOpen},{id:'memory',label:'Atlas Memory',icon:Brain},{id:'document',label:'Documents',icon:FolderLock}]},
+ {id:'daily',label:'Plan',icon:Compass,modules:[...(pages?[{id:'planner',label:'Life planner',icon:Compass}]:[]),{id:'task',label:'Tasks',icon:CheckCircle2},{id:'goal',label:'Goals',icon:Target},{id:'assistant',label:'Assistant',icon:Sparkles}]},
+ {id:'finance',label:'Finance',icon:Wallet,modules:[{id:'transaction',label:'Money',icon:Wallet},...(pages?[{id:'wealth',label:'Wealth',icon:Library}]:[]),{id:'guardian',label:'Guardian',icon:Shield}]},
+ {id:'workspace',label:'Personal',icon:Library,modules:[{id:'person',label:'Connections',icon:Users},{id:'note',label:'Journal',icon:BookOpen},{id:'memory',label:'Atlas Memory',icon:Brain},...(pages?[{id:'links',label:'Linked records',icon:Orbit}]:[]),{id:'document',label:'Documents',icon:FolderLock}]},
  {id:'account',label:'Account',icon:Settings,modules:[{id:'settings',label:'Settings & Security',icon:Settings}]}
 ];
 export const sectionFor=(page:string)=>navigationGroups.find(g=>g.modules.some(m=>m.id===(page==='receipt'?'transaction':page)));

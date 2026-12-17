@@ -1,0 +1,34 @@
+// Run with @electric-sql/pglite installed in an isolated test directory.
+import {PGlite} from '@electric-sql/pglite';
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const db=new PGlite();
+const uid='11111111-1111-4111-8111-111111111111';
+await db.exec(`create role anon;create role authenticated; create schema auth;create schema atlas_private;
+create table atlas_private.profiles(subject text primary key);
+insert into atlas_private.profiles values('supabase:${uid}');
+create table auth.mfa_factors(user_id uuid,status text);
+create function auth.uid() returns uuid language sql as $$select current_setting('test.uid')::uuid$$;
+create function auth.jwt() returns jsonb language sql as $$select jsonb_build_object('aal',current_setting('test.aal'))$$;
+create function atlas_private.gateway(text,text,text,jsonb) returns jsonb language plpgsql as $$begin if $2<>'supabase:${uid}' then raise exception 'Unauthorized';end if;return '{}';end$$;
+set test.aal='aal1';set test.uid='${uid}';`);
+await db.exec(await readFile('supabase/atlas-life.sql','utf8'));
+const read=async()=> (await db.query('select public.atlas_life() as data')).rows[0].data;
+const save=(n,a)=>db.query('select public.atlas_life($1,$2)',[n,JSON.stringify(a)]);
+await db.exec("create role service_role;grant usage on schema atlas_private to authenticated;create function atlas_private.echo(p_action text) returns jsonb language sql as $$select '{}'::jsonb$$");
+for(const name of ['atlas_document_delete','atlas_export','atlas_finance','atlas_gateway','atlas_restore_entry','atlas_start_run'])
+ await db.exec("create function public."+name+"(p_action text default '') returns jsonb language sql as $$select atlas_private.echo(p_action)$$");
+await db.exec(await readFile('supabase/atlas-mfa.sql','utf8'));
+await db.exec('set role anon');await assert.rejects(read(),/permission/);
+await db.exec('set role authenticated');assert.equal((await read()).revision,0);
+const item={id:uid,kind:'asset',title:'Test'};
+await save(0,[item]);await assert.rejects(save(0,[]),/changed/);
+await assert.rejects(save(1,[item,item]),/duplicate/);
+await save(1,[item]);assert.deepEqual((await read()).records,[item]);
+await db.exec(`set test.uid='22222222-2222-4222-8222-222222222222'`);await assert.rejects(read(),/Unauthorized/);
+await db.exec(`reset role;set test.uid='${uid}';insert into auth.mfa_factors values('${uid}','verified');set role authenticated`);
+await assert.rejects(read(),/Authenticator/);
+await assert.rejects(db.query('select public.atlas_export()'),/Authenticator/);
+await db.exec("set test.aal='aal2'");assert.equal((await read()).revision,2);
+await db.query('select public.atlas_export()');
+console.log('Isolated database checks passed');await db.close();

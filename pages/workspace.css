@@ -1,0 +1,23 @@
+.life{display:grid;gap:16px;min-width:0;color:#201e24;animation:lifeIn .24s ease-out}
+@keyframes lifeIn{from{opacity:.3;transform:translateY(4px)}}
+.life header,.life button{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.life :is(button,input,select,textarea){font:inherit;min-width:0;max-width:100%;color:inherit;background:white;border:1px solid #dad8df;padding:10px 13px;border-radius:var(--atlas-control);min-height:42px}
+.life header input[type=search]{flex:1 1 160px}
+.life button{cursor:pointer;transition:background .16s;overflow-wrap:anywhere}
+.life button:hover,.life button[aria-pressed=true]{background:var(--atlas-tint)}
+.life .primary,.life .primary:hover{background:#19181c;color:white;margin-left:auto}
+.life-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.life article,.life section,.life dialog{padding:20px;border:1px solid var(--atlas-border);background:white;border-radius:var(--atlas-panel);overflow-wrap:anywhere}
+.life article:first-child{background:linear-gradient(130deg,#17151b,#373340);color:white}
+.life strong,.life small{display:block}.life small{font-size:13px;opacity:.82}.life strong{margin:5px 0;font-size:16px}
+.life article strong{font-size:clamp(18px,1.6vw,27px);letter-spacing:-.035em}
+.life p{color:#595561;font-size:14px}.life [role=alert]{color:#962c33}
+.life section{padding:8px}.life .life-row{width:100%;border:0;text-align:left;padding:14px;display:grid;grid-template-columns:1fr auto auto}
+.life-row b{text-align:right;font-variant-numeric:tabular-nums}.life progress{accent-color:#76579f;max-width:100%}
+.life dialog{margin:auto;width:min(470px,94vw);max-height:90dvh;color:inherit}
+.life dialog::backdrop{background:#18151d73;backdrop-filter:blur(4px)}
+.life fieldset,.life label{display:grid;gap:7px;border:0;padding:0;min-width:0}
+.life fieldset{gap:14px;margin:16px 0}.life label{font-size:14px}.life label:has([type=checkbox]){display:flex;align-items:center}
+.life dialog header{justify-content:space-between}.life dialog button.primary,.life dialog button.primary:hover{margin:0}
+@media(max-width:1000px){.life-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.life article{padding:13px}}
+@media(max-width:500px){.life .life-row{grid-template-columns:1fr auto}.life-row>svg{display:none}.life header{gap:5px}.life header button{padding:9px}.life-totals{gap:6px}.life header input[type=search]{flex-basis:100%}}
