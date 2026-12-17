@@ -1,10 +1,11 @@
 import {useEffect,useState,useRef} from 'react';
-import {CalendarDays,ChevronLeft,ChevronRight,Plus,Link2,ArrowUpRight,X} from 'lucide-react';
+import {Building2,ChartNoAxesCombined,Scale,Wallet,CalendarDays,ChevronLeft,ChevronRight,Plus,Link2,ArrowUpRight,X} from 'lucide-react';
 import {names,life,type Item,type Life} from './life';
 import {wealth,interval} from '../lib/life-math.mjs';
 import type {Entry} from '../lib/contracts';
 import './workspace.css';
 
+const symbols={net:Scale,asset:Building2,investment:ChartNoAxesCombined,debt:Wallet};
 const financial=['asset','investment','debt','saving'];
 const groups:Record<string,string[]>={wealth:[...financial,'card'],planner:['event','renewal','health'],links:['link']};
 const format=(n:number,c:string)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c}).format(n/(c==='TND'?1000:100));
@@ -37,18 +38,23 @@ export default function Workspace({initialDate,page,entries,zone,data,changed,ed
  }).filter(r=>r.date);
  const list=[...rows.filter(r=>choices.includes(r.kind)&&(!cash||r.kind==='card'||r.currency===currency)).map(r=>({id:r.id,title:r.title,kind:names[r.kind],date:r.date,r})),...(plan?agenda:[])].filter(x=>(!plan||!x.date||(x.date>=start&&x.date<end))&&x.title.toLowerCase().includes(term.toLowerCase())).sort((a,b)=>a.date.localeCompare(b.date));
  return <div className="life">
- <header><input type="search" aria-label="Search view" placeholder="Search this view" value={term} onChange={e=>search(e.target.value)}/>
+ <header className={cash?'life-tools currency-tools':'life-tools'}><input type="search" aria-label="Search view" placeholder="Search this view" value={term} onChange={e=>search(e.target.value)}/>
  {cash&&<select aria-label="Currency" value={currency} onChange={e=>setCurrency(e.target.value)}>{['QAR','USD','EUR','TND'].map(c=><option key={c}>{c}</option>)}</select>}
  <button className="primary" onClick={()=>open()}><Plus size={16}/> {plan?'Add plan':cash?'Add record':'Link records'}</button></header>
- {cash&&<><div className="life-totals">{Object.entries(totals).reverse().map(([k,v])=><article key={k}><small>{{net:'Tracked net worth',asset:'Assets',investment:'Investments',debt:'Outstanding debt'}[k]}</small><strong>{format(v,currency)}</strong></article>)}</div>
+ {cash&&<><div className="life-totals">{Object.entries(totals).reverse().map(([k,v])=><article key={k}><small>{(()=>{const Icon=symbols[k as keyof typeof symbols];return <Icon size={18} strokeWidth={1.75} aria-hidden/>})()}{{net:'Tracked net worth',asset:'Assets',investment:'Investments',debt:'Outstanding debt'}[k]}</small><strong>{format(v,currency)}</strong></article>)}</div>
  <p>Only manually valued holdings and debts in {currency} count here. Savings goals and imported bank alerts are excluded.</p></>}
- {plan&&<><header>{['Year','Month','Week','Day'].map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v}</button>)}
- <button aria-label="Previous period" onClick={()=>setDate(interval(date,view,-1)[0])}><ChevronLeft size={16}/></button>
+ {plan&&<><header className="period-tools">{['Year','Month','Week','Day'].map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v}</button>)}
+ <div className="date-step"><button aria-label="Previous period" onClick={()=>setDate(interval(date,view,-1)[0])}><ChevronLeft size={16}/></button>
  <input aria-label="Planning date" type="date" value={date} onChange={e=>{if(e.target.value)setDate(e.target.value)}}/>
  <button aria-label="Next period" onClick={()=>setDate(end)}><ChevronRight size={16}/></button>
- <button onClick={()=>setDate(iso(new Date(),zone))}>Today</button></header><p>{label(start)}{view!=='Day'?' – '+label(interval(end,'Day',-1)[0]):''} · Plans, deadlines and follow-ups</p></>}
+ <button onClick={()=>setDate(iso(new Date(),zone))}>Today</button></div></header><p>{label(start)}{view!=='Day'?' – '+label(interval(end,'Day',-1)[0]):''}</p>
+ {view==='Week'&&<nav aria-label="Week dates" className="week-days">{Array.from({length:7},(_,i)=>{
+ const day=interval(start,'Day',i)[0],count=list.filter(x=>x.date===day).length;
+ return <button key={day} aria-label={label(day)+', '+count+' scheduled'} aria-current={day===iso(new Date(),zone)?'date':undefined} onClick={()=>{setDate(day);setView('Day')}}>
+ <small>{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}</small><strong>{Number(day.slice(-2))}</strong>
+ <span aria-hidden>{count||''}</span></button>})}</nav>}</>}
  {page==='links'&&<p>Connect people, goals, documents, assets and payments. Give each connection a name you’ll recognize.</p>}
- <section>{list.length===0&&<article><CalendarDays/><h2>{term?'No matches':plan?'Nothing scheduled for this period':cash?'Start with a holding or loan':'Create your first connection'}</h2></article>}
+ <section>{list.length===0&&<article className="life-empty">{cash?<Wallet/>:plan?<CalendarDays/>:<Link2/>}<h2>{term?'No matches':plan?'Nothing scheduled for this period':cash?'Start with a holding or loan':'Create your first connection'}</h2>{!term&&<button onClick={()=>open()}><Plus size={16}/>{plan?'Schedule something':cash?'Add a holding':'Connect records'}</button>}</article>}
  {list.map(x=>{const r='r'in x?x.r:null;
  return <button key={x.id} className="life-row" onClick={()=>{'e'in x?edit(x.e):open(x.r)}}>
  <span><small>{x.kind} {x.date&&' · '+label(x.date)} {r?.done&&' · Completed'}</small><strong>{x.title}</strong>
